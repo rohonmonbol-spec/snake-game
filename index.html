@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Snake</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="app">
+    <section class="panel reveal">
+      <div class="title-wrap">
+        <p class="eyebrow">Arcade Browser Game</p>
+        <h1>Neon Snake</h1>
+        <p class="intro">
+          Eat fruit, grow longer, and stay clear of the walls and your own tail.
+        </p>
+      </div>
+
+      <div class="stats">
+        <article class="stat-card">
+          <span class="stat-label">Score</span>
+          <strong id="score">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Best</span>
+          <strong id="high-score">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">State</span>
+          <strong id="status">Ready</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Mode</span>
+          <strong id="mode">Medium</strong>
+        </article>
+      </div>
+
+      <div class="actions">
+        <button id="start-button" class="primary">Start / Pause</button>
+        <button id="restart-button" class="secondary">Restart</button>
+      </div>
+
+      <div class="mode-picker" aria-label="Difficulty modes">
+        <button class="mode-button" data-mode="easy" aria-pressed="false">Easy</button>
+        <button class="mode-button" data-mode="medium" aria-pressed="true">Medium</button>
+        <button class="mode-button" data-mode="hard" aria-pressed="false">Hard</button>
+      </div>
+
+      <div class="tips">
+        <p>Use arrow keys or WASD to move.</p>
+        <p>Tap the on-screen pad on phones and tablets.</p>
+      </div>
+    </section>
+
+    <section class="game-shell reveal" id="game-shell">
+      <div class="board-frame">
+        <canvas id="game" width="480" height="480" aria-label="Snake game board"></canvas>
+        <div class="overlay" id="overlay">
+          <p id="overlay-text">Press Start or any arrow key</p>
+        </div>
+      </div>
+
+      <div class="mobile-controls" aria-label="Touch controls">
+        <button class="control up" data-direction="up">Up</button>
+        <div class="middle-row">
+          <button class="control left" data-direction="left">Left</button>
+          <button class="control down" data-direction="down">Down</button>
+          <button class="control right" data-direction="right">Right</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

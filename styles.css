@@ -1,0 +1,593 @@
+:root {
+  --bg-top: #09111f;
+  --bg-bottom: #142c33;
+  --panel: rgba(10, 17, 31, 0.8);
+  --panel-border: rgba(165, 243, 252, 0.18);
+  --ink: #f8fafc;
+  --muted: #cbd5e1;
+  --accent: #34d399;
+  --accent-strong: #f97316;
+  --board: #020617;
+  --shadow: 0 24px 60px rgba(2, 6, 23, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top, rgba(52, 211, 153, 0.2), transparent 32%),
+    linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+  animation: backdropShift 16s ease-in-out infinite alternate;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 999px;
+  filter: blur(12px);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+body::before {
+  top: 3rem;
+  right: -4rem;
+  background: rgba(249, 115, 22, 0.3);
+  animation: driftBlobOne 14s ease-in-out infinite;
+}
+
+body::after {
+  bottom: 1rem;
+  left: -5rem;
+  background: rgba(56, 189, 248, 0.25);
+  animation: driftBlobTwo 18s ease-in-out infinite;
+}
+
+.ambient {
+  position: fixed;
+  inset: auto;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.22;
+}
+
+.ambient-one {
+  top: 25%;
+  left: 10%;
+  width: 16rem;
+  height: 16rem;
+  background: rgba(16, 185, 129, 0.55);
+  animation: orbitOne 20s linear infinite;
+}
+
+.ambient-two {
+  right: 6%;
+  bottom: 18%;
+  width: 14rem;
+  height: 14rem;
+  background: rgba(249, 115, 22, 0.48);
+  animation: orbitTwo 24s linear infinite;
+}
+
+.app {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(320px, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.panel,
+.game-shell {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  animation: revealUp 720ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.game-shell.reveal {
+  animation-delay: 120ms;
+}
+
+.panel {
+  padding: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2rem;
+  color: #7dd3fc;
+  font-size: 0.85rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 0.95;
+}
+
+.intro {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.stats {
+  margin-top: 1.8rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  animation: cardLift 900ms ease both;
+}
+
+.stat-card:nth-child(1) {
+  animation-delay: 140ms;
+}
+
+.stat-card:nth-child(2) {
+  animation-delay: 220ms;
+}
+
+.stat-card:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+.stat-card:nth-child(4) {
+  animation-delay: 380ms;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.stat-card strong {
+  font-size: 1.4rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.mode-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.primary {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: #052e2b;
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.25);
+  animation: glowButton 2.8s ease-in-out infinite;
+}
+
+.secondary {
+  background: rgba(15, 23, 42, 0.95);
+  color: var(--ink);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.mode-button {
+  background: rgba(15, 23, 42, 0.95);
+  color: var(--muted);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.mode-button.is-active {
+  color: #041b18;
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba(52, 211, 153, 0.2);
+}
+
+.mode-button[data-mode="easy"].is-active {
+  background: linear-gradient(135deg, #a3e635, #65a30d);
+}
+
+.mode-button[data-mode="medium"].is-active {
+  background: linear-gradient(135deg, #34d399, #10b981);
+}
+
+.mode-button[data-mode="hard"].is-active {
+  background: linear-gradient(135deg, #fb7185, #e11d48);
+  color: #fff1f2;
+}
+
+.tips {
+  margin-top: 1.4rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.tips p {
+  margin: 0.35rem 0;
+}
+
+.game-shell {
+  padding: 1.25rem;
+}
+
+.board-frame {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 1rem;
+  border-radius: 24px;
+  background:
+    linear-gradient(145deg, rgba(2, 6, 23, 0.96), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.board-frame::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(52, 211, 153, 0),
+    rgba(52, 211, 153, 0.36),
+    rgba(56, 189, 248, 0.18),
+    rgba(249, 115, 22, 0.3),
+    rgba(52, 211, 153, 0)
+  );
+  animation: ringRotate 8s linear infinite;
+  opacity: 0.72;
+}
+
+.board-frame::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 20px;
+  background: rgba(2, 6, 23, 0.92);
+}
+
+.board-frame > * {
+  position: relative;
+  z-index: 1;
+}
+
+canvas {
+  display: block;
+  width: min(78vw, 480px);
+  height: min(78vw, 480px);
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.98));
+  border-radius: 18px;
+  animation: boardFloat 5s ease-in-out infinite;
+}
+
+.overlay {
+  position: absolute;
+  inset: 1rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(2, 6, 23, 0.56);
+  color: var(--ink);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  transition: opacity 180ms ease, visibility 180ms ease;
+  backdrop-filter: blur(10px);
+}
+
+.overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.mobile-controls {
+  width: min(320px, 100%);
+  margin: 1.25rem auto 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.middle-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+
+.control {
+  min-height: 3.6rem;
+  background: rgba(15, 23, 42, 0.95);
+  color: var(--ink);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+}
+
+.up {
+  width: 33%;
+  justify-self: center;
+}
+
+.control:active {
+  background: rgba(52, 211, 153, 0.25);
+}
+
+.pop {
+  animation: scorePop 320ms ease;
+}
+
+.board-frame.is-pulsing {
+  animation: boardPulse 380ms ease;
+}
+
+.game-shell.is-shaking .board-frame {
+  animation: boardShake 420ms ease;
+}
+
+@media (max-width: 860px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding-top: 1.25rem;
+  }
+
+  .panel {
+    order: 2;
+  }
+
+  .game-shell {
+    order: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    width: min(100% - 1rem, 520px);
+    gap: 1rem;
+  }
+
+  .panel,
+  .game-shell {
+    border-radius: 22px;
+  }
+
+  .panel {
+    padding: 1.4rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .mode-picker {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardLift {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowButton {
+  0%,
+  100% {
+    box-shadow: 0 12px 24px rgba(16, 185, 129, 0.22);
+  }
+
+  50% {
+    box-shadow: 0 16px 36px rgba(16, 185, 129, 0.42);
+  }
+}
+
+@keyframes boardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes boardPulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes boardShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-8px);
+  }
+
+  40% {
+    transform: translateX(7px);
+  }
+
+  60% {
+    transform: translateX(-5px);
+  }
+
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes scorePop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.22);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ringRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes backdropShift {
+  from {
+    background-position: 0% 0%, 0% 0%;
+  }
+
+  to {
+    background-position: 8% 4%, 100% 100%;
+  }
+}
+
+@keyframes driftBlobOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-18px, 14px, 0) scale(1.08);
+  }
+}
+
+@keyframes driftBlobTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(22px, -16px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbitOne {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate3d(36px, -18px, 0) scale(1.08);
+  }
+
+  50% {
+    transform: translate3d(12px, 30px, 0) scale(0.96);
+  }
+
+  75% {
+    transform: translate3d(-24px, 12px, 0) scale(1.06);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes orbitTwo {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate3d(-24px, -22px, 0) scale(1.04);
+  }
+
+  50% {
+    transform: translate3d(14px, -36px, 0) scale(0.94);
+  }
+
+  75% {
+    transform: translate3d(28px, 10px, 0) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
